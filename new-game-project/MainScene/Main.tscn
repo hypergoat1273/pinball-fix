@@ -14,6 +14,9 @@ bounce = 0.5
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wuaen"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wymcl"]
+size = Vector2(387, 200)
+
 [node name="Main" type="Node2D" unique_id=1314563197]
 script = ExtResource("1_wymcl")
 
@@ -24,15 +27,22 @@ one_shot = true
 [node name="cooldowndisplay" type="Label" parent="." unique_id=889664915]
 top_level = true
 offset_left = 940.0
+offset_top = -270.0
 offset_right = 980.0
-offset_bottom = 25.0
+offset_bottom = -203.0
 theme_override_font_sizes/font_size = 48
 
 [node name="moneydisplay" type="Label" parent="." unique_id=2110230647]
-offset_left = 1800.0
-offset_right = 1840.0
-offset_bottom = 88.0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 1880.0
+offset_top = -270.0
+offset_right = 1920.0
+offset_bottom = -182.0
+grow_horizontal = 0
 theme_override_font_sizes/font_size = 64
+horizontal_alignment = 2
 
 [node name="WorldBorder" type="StaticBody2D" parent="." unique_id=823122327]
 physics_material_override = SubResource("PhysicsMaterial_wtcfe")
@@ -42,6 +52,7 @@ position = Vector2(0, 1080)
 shape = SubResource("WorldBoundaryShape2D_wymcl")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="WorldBorder" unique_id=1676105792]
+position = Vector2(-480, 0)
 rotation = 1.5707964
 shape = SubResource("WorldBoundaryShape2D_ia0hc")
 
@@ -51,6 +62,7 @@ rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_6646i")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="WorldBorder" unique_id=78925962]
+position = Vector2(0, -270)
 rotation = 3.1415927
 shape = SubResource("WorldBoundaryShape2D_wuaen")
 
@@ -111,11 +123,44 @@ position = Vector2(192, 1000)
 position = Vector2(1728, 1000)
 
 [node name="CannonPos" type="Marker2D" parent="." unique_id=492279265]
-position = Vector2(960, 50)
+position = Vector2(960, -230)
 
 [node name="InstancePins" type="StaticBody2D" parent="." unique_id=1670650354]
 
 [node name="Menubutton" parent="." unique_id=193734716 instance=ExtResource("2_wymcl")]
+
+[node name="Area2D" parent="Menubutton" index="0" unique_id=61244180]
+position = Vector2(-480, -270)
+
+[node name="Holes" type="StaticBody2D" parent="." unique_id=2113362264]
+
+[node name="1x" type="Area2D" parent="Holes" unique_id=1441868770]
+
+[node name="box1" type="CollisionShape2D" parent="Holes/1x" unique_id=1327519922]
+position = Vector2(768, 1180)
+shape = SubResource("RectangleShape2D_wymcl")
+
+[node name="1x2" type="Area2D" parent="Holes" unique_id=73208146]
+
+[node name="box1" type="CollisionShape2D" parent="Holes/1x2" unique_id=1898829979]
+position = Vector2(1155, 1180)
+shape = SubResource("RectangleShape2D_wymcl")
+
+[node name="2x" type="Area2D" parent="Holes" unique_id=547233886]
+
+[node name="box2" type="CollisionShape2D" parent="Holes/2x" unique_id=2086970145]
+position = Vector2(1542, 1180)
+shape = SubResource("RectangleShape2D_wymcl")
+
+[node name="2x2" type="Area2D" parent="Holes" unique_id=383409357]
+
+[node name="box2" type="CollisionShape2D" parent="Holes/2x2" unique_id=834921814]
+position = Vector2(381, 1180)
+shape = SubResource("RectangleShape2D_wymcl")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1195233408]
+offset = Vector2(720, 405)
+zoom = Vector2(0.8, 0.8)
 
 [connection signal="mouse_entered" from="Menubutton/Area2D" to="." method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Menubutton/Area2D" to="." method="_on_area_2d_mouse_exited"]

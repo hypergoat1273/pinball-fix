@@ -6,7 +6,7 @@ extends CharacterBody2D
 func _ready():
 	pinscene.moolah.connect(pringles)
 	$AnimationPlayer.play("fade")
-	self.global_rotation_degrees = (randi_range(-45,45))
+	#self.global_rotation_degrees = (randi_range(-45,45))
 
 
 func pringles(cash):

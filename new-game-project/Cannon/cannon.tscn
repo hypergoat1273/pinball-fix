@@ -10,6 +10,7 @@ radius = 72.11102
 script = ExtResource("1_0kveh")
 
 [node name="Timer" type="Timer" parent="." unique_id=494771246]
+wait_time = 2.5
 one_shot = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1254582596]

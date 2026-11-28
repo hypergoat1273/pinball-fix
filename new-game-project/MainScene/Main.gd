@@ -20,6 +20,7 @@ func _ready() -> void:
 	pinspawn(18)
 
 func ballspawn(numbywumby):
+	$Timer.start()
 	while numbywumby > 0:
 		var instant = ball.instantiate()
 		instant.global_position = Marker.global_position
@@ -60,10 +61,6 @@ func _process(delta: float) -> void:
 	$cooldowndisplay.text=str("%.2f" % $Timer.time_left)
 	$moneydisplay.text=str("$",money)
 	
-	if Input.is_action_just_pressed("click") and $Timer.time_left==0 and pluh == 0:
-		$Timer.start()
-	else:
-		return
 
 func _on_area_2d_mouse_entered() -> void:
 	var variable = 1

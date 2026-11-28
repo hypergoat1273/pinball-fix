@@ -9,6 +9,8 @@ func _on_body_entered(body):
 		$AnimationPlayer.play("Collide")
 		var anglewangle = self.global_position.direction_to(body.global_position)
 		body.apply_impulse(anglewangle*200)
-		add_child(moneyindic.instantiate())
+		var indicator = moneyindic.instantiate()
+		indicator.global_rotation = (self.global_position.angle_to_point(body.global_position))+PI/2
+		add_child(indicator)
 		moolah.emit(cash)
 		
