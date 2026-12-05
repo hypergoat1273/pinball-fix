@@ -7,7 +7,7 @@
 bounce = 0.3
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h4t62"]
-radius = 93.13431
+radius = 46.0
 
 [sub_resource type="Animation" id="Animation_iskro"]
 resource_name = "Collide"
@@ -34,7 +34,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0.2, 0.2), Vector2(0.15, 0.15), Vector2(0.2, 0.2)]
+"values": [Vector2(0.1, 0.1), Vector2(0.075, 0.075), Vector2(0.1, 0.1)]
 }
 
 [sub_resource type="Animation" id="Animation_n8ik2"]
@@ -71,6 +71,8 @@ _data = {
 }
 
 [node name="Pin" type="RigidBody2D" unique_id=2067103904 groups=["pin"]]
+collision_layer = 2
+collision_mask = 2
 physics_material_override = SubResource("PhysicsMaterial_gflbs")
 gravity_scale = 0.0
 freeze = true
@@ -83,7 +85,7 @@ script = ExtResource("1_n8ik2")
 shape = SubResource("CircleShape2D_h4t62")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=503015165]
-scale = Vector2(0.2, 0.2)
+scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_nikp6")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1812333246]

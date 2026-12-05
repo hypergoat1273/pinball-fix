@@ -48,13 +48,13 @@ func pinspawn(amount):
 		var pinscene = load("res://Pin/pin.tscn")
 		$InstancePins.add_child(pinscene.instantiate())
 		pin = $InstancePins.get_child(pinnumby)
-		pin.moolah.connect(profit)
+		#pin.moolah.connect(profit)
 		pin.global_position = ($Pins.get_child(pinnumby)).global_position
 		pinnumby+= 1
 		amount-=1
 
-func profit(cash):
-	money+=cash
+#func profit(cash):
+	#money+=cash
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -69,3 +69,16 @@ func _on_area_2d_mouse_entered() -> void:
 func _on_area_2d_mouse_exited() -> void:
 	var variable = 0
 	pleh.emit(variable)
+
+
+func _on_despawn_body_entered(body):
+	if body.is_in_group("ball"):
+		money += body.stonks
+		body.queue_free()
+	
+	
+
+
+func _on_area_2d_body_entered(body):
+	if body.is_in_group("multi"):
+		body.skibbledeed = -(body.skibbledeed)

@@ -32,6 +32,6 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("click") and $Timer.time_left==0 and stopped == 0:
 		#instance them from main. Signal up. Call down.
-		makeball.emit(1)
+		makeball.emit(5)
 		$Timer.start()
  

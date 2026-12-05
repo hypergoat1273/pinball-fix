@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dg06qgoyjkfw6"]
+
+[ext_resource type="Script" uid="uid://csbmkbm4r7obw" path="res://MainScene/multiplierhoop.gd" id="1_m4r5g"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_f1lhi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_m4r5g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ipsex"]
+size = Vector2(126, 62)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yoh23"]
+height = 66.0
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=1495494210 groups=["multi"]]
+mass = 0.001
+physics_material_override = SubResource("PhysicsMaterial_m4r5g")
+gravity_scale = 0.0
+script = ExtResource("1_m4r5g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=306167778]
+scale = Vector2(3, 0.5)
+texture = ExtResource("2_f1lhi")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1509115510 groups=["multi"]]
+scale = Vector2(3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2037659537]
+shape = SubResource("RectangleShape2D_ipsex")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=2024924809]
+position = Vector2(180, 0)
+scale = Vector2(3, 1)
+shape = SubResource("CapsuleShape2D_yoh23")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=125954173]
+position = Vector2(-180, 0)
+scale = Vector2(3, 1)
+shape = SubResource("CapsuleShape2D_yoh23")

@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://neafyrt5gjco"]
 
 [ext_resource type="Script" uid="uid://blbwjk6wovgbl" path="res://Ball/ball.gd" id="1_65gad"]
-[ext_resource type="Texture2D" uid="uid://lkgj5f3wv7yx" path="res://Ball/ball.webp" id="2_ngrkv"]
+[ext_resource type="Texture2D" uid="uid://lkgj5f3wv7yx" path="res://ball.webp" id="2_ngrkv"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jiowd"]
-bounce = 0.2
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2x7xp"]
-radius = 46.0
+radius = 46.389652
 
 [node name="Ball" type="RigidBody2D" unique_id=1206024707 groups=["ball"]]
+collision_layer = 3
+collision_mask = 3
 physics_material_override = SubResource("PhysicsMaterial_jiowd")
 max_contacts_reported = 3
 script = ExtResource("1_65gad")
@@ -18,7 +19,20 @@ script = ExtResource("1_65gad")
 shape = SubResource("CircleShape2D_2x7xp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=271135813]
+modulate = Color(1, 0.26666668, 0, 1)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("2_ngrkv")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=206949010]
+
+[node name="ballmoneh" type="Label" parent="Node2D" unique_id=424490216]
+z_index = 1
+offset_left = -42.0
+offset_top = -117.0
+offset_right = 42.0
+offset_bottom = -29.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
