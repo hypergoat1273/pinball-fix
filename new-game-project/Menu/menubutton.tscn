@@ -1,11 +1,19 @@
 [gd_scene format=3 uid="uid://rx1actnumh0a"]
 
+[ext_resource type="Script" uid="uid://cesmgb1hcvmft" path="res://Menu/menubutton.gd" id="1_4el7h"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_noykn"]
+[ext_resource type="PackedScene" uid="uid://cvkvtb25je5tc" path="res://Menu/menu.tscn" id="3_gf6t1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5a0fg"]
 size = Vector2(372, 221)
 
-[node name="Menubutton" type="Node" unique_id=193734716]
+[node name="MenuButton" type="Button" unique_id=574201645]
+offset_left = -480.0
+offset_top = -270.0
+offset_right = -104.0
+offset_bottom = -48.0
+toggle_mode = true
+script = ExtResource("1_4el7h")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=61244180 groups=["menu"]]
 
@@ -17,3 +25,12 @@ texture = ExtResource("1_noykn")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2075604415]
 position = Vector2(187, 111.5)
 shape = SubResource("RectangleShape2D_5a0fg")
+
+[node name="ScrollContainer" parent="." unique_id=1466057182 instance=ExtResource("3_gf6t1")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 230.0
+offset_right = 300.0
+offset_bottom = 1310.0
+
+[connection signal="toggled" from="." to="." method="_on_toggled"]

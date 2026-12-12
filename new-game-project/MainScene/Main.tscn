@@ -124,11 +124,6 @@ position = Vector2(960, -230)
 
 [node name="InstancePins" type="StaticBody2D" parent="." unique_id=1670650354]
 
-[node name="Menubutton" parent="." unique_id=193734716 instance=ExtResource("2_wymcl")]
-
-[node name="Area2D" parent="Menubutton" index="0" unique_id=61244180]
-position = Vector2(-480, -270)
-
 [node name="Holes" type="StaticBody2D" parent="." unique_id=2113362264]
 
 [node name="despawn" type="Area2D" parent="Holes" unique_id=603673847]
@@ -154,9 +149,7 @@ shape = SubResource("RectangleShape2D_ia0hc")
 [node name="multiplierhoop" parent="." unique_id=1015603260 instance=ExtResource("3_ia0hc")]
 position = Vector2(244, 1051)
 
-[connection signal="mouse_entered" from="Menubutton/Area2D" to="." method="_on_area_2d_mouse_entered"]
-[connection signal="mouse_exited" from="Menubutton/Area2D" to="." method="_on_area_2d_mouse_exited"]
+[node name="MenuButton" parent="." unique_id=574201645 instance=ExtResource("2_wymcl")]
+
 [connection signal="body_entered" from="Holes/despawn" to="." method="_on_despawn_body_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-
-[editable path="Menubutton"]
